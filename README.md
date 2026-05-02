@@ -224,3 +224,28 @@ Or open directly in VS Code / JupyterLab.
 | Seaborn | >=0.13 | Statistical visualisation |
 | Joblib | >=1.3 | Model persistence |
 | KaggleHub | >=0.2 | Dataset download |
+
+---
+
+## Conclusions
+
+This project demonstrates a rigorous, end-to-end machine learning pipeline for cardiovascular disease prediction under leak-free conditions.
+
+**XGBoost** achieved the best performance with **ROC-AUC = 0.799** and **accuracy = 73.6%** on the held-out test set, confirmed by 5-fold cross-validation (AUC = 0.800 +/- 0.003). These results are consistent with the published literature and significantly more reliable than the inflated ~83% figures commonly reported on Kaggle, which typically arise from data leakage.
+
+Key conclusions:
+
+- **Hypertension is the strongest predictor.** `ap_hi`, `ap_lo`, `hypertension_stage`, and `map` dominate feature importance across all models, in line with well-established clinical evidence.
+- **Feature engineering matters.** The six clinically motivated engineered features (BMI, pulse pressure, MAP, BMI category, hypertension stage, age group) meaningfully improve predictive performance beyond raw inputs.
+- **Leak-free pipelines are essential.** All preprocessing is performed inside `sklearn.Pipeline`, ensuring the scaler is fitted only on training data. This is the main reason our results are lower but more trustworthy than many published Kaggle notebooks.
+- **Gradient-boosted ensembles outperform linear and instance-based models** when hyperparameters are properly tuned via GridSearchCV.
+- **PCA degrades performance**, confirming that all engineered features carry discriminative information and dimensionality reduction is not beneficial here.
+
+This model is suitable as a **population-level screening tool** to flag patients warranting further clinical assessment. It does not replace medical diagnosis. Future improvements could include threshold optimisation using a clinical cost matrix, SHAP-based explainability, and validation on external datasets.
+
+---
+
+## License
+
+This project is for academic and educational purposes.  
+Dataset: [Cardiovascular Disease Dataset](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset/data) by Svetlana Ulianova, licensed under CC BY 4.0.
